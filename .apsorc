@@ -1,0 +1,190 @@
+{
+  "entities": [
+    {
+      "name": "Contact",
+      "created_at": true,
+      "updated_at": true,
+      "fields": [
+        {
+          "name": "first_name",
+          "type": "varchar",
+          "nullable": false
+        },
+        {
+          "name": "last_name",
+          "type": "varchar",
+          "nullable": false
+        },
+        {
+          "name": "email",
+          "type": "varchar",
+          "nullable": false,
+          "isUnique": true
+        },
+        {
+          "name": "phone_number",
+          "type": "varchar",
+          "nullable": true
+        },
+        {
+          "name": "status",
+          "type": "varchar",
+          "nullable": false,
+          "default": "active",
+          "values": [
+            "active",
+            "inactive",
+            "prospect"
+          ]
+        }
+      ],
+      "indexes": [
+        {
+          "fields": [
+            "email"
+          ],
+          "unique": true
+        }
+      ],
+      "uniques": []
+    },
+    {
+      "name": "Deal",
+      "created_at": true,
+      "updated_at": true,
+      "fields": [
+        {
+          "name": "title",
+          "type": "varchar",
+          "nullable": false
+        },
+        {
+          "name": "value",
+          "type": "decimal",
+          "nullable": false
+        },
+        {
+          "name": "status",
+          "type": "varchar",
+          "nullable": false,
+          "default": "pending",
+          "values": [
+            "pending",
+            "won",
+            "lost"
+          ]
+        },
+        {
+          "name": "close_date",
+          "type": "date",
+          "nullable": true
+        },
+        {
+          "name": "contact_id",
+          "type": "uuid",
+          "nullable": false
+        }
+      ],
+      "indexes": [
+        {
+          "fields": [
+            "contact_id"
+          ],
+          "unique": false
+        }
+      ],
+      "uniques": []
+    },
+    {
+      "name": "Note",
+      "created_at": true,
+      "updated_at": true,
+      "fields": [
+        {
+          "name": "content",
+          "type": "text",
+          "nullable": false
+        },
+        {
+          "name": "created_by",
+          "type": "uuid",
+          "nullable": false
+        },
+        {
+          "name": "contact_id",
+          "type": "uuid",
+          "nullable": false
+        }
+      ],
+      "indexes": [
+        {
+          "fields": [
+            "contact_id"
+          ],
+          "unique": false
+        }
+      ],
+      "uniques": []
+    },
+    {
+      "name": "Activity",
+      "created_at": true,
+      "updated_at": true,
+      "fields": [
+        {
+          "name": "activity_type",
+          "type": "varchar",
+          "nullable": false,
+          "values": [
+            "call",
+            "email",
+            "meeting",
+            "task"
+          ]
+        },
+        {
+          "name": "description",
+          "type": "text",
+          "nullable": true
+        },
+        {
+          "name": "scheduled_date",
+          "type": "timestamp",
+          "nullable": false
+        },
+        {
+          "name": "contact_id",
+          "type": "uuid",
+          "nullable": false
+        }
+      ],
+      "indexes": [
+        {
+          "fields": [
+            "contact_id"
+          ],
+          "unique": false
+        }
+      ],
+      "uniques": []
+    }
+  ],
+  "relationships": [
+    {
+      "from": "Contact",
+      "to": "Deal",
+      "type": "OneToMany"
+    },
+    {
+      "from": "Contact",
+      "to": "Note",
+      "type": "OneToMany"
+    },
+    {
+      "from": "Contact",
+      "to": "Activity",
+      "type": "OneToMany"
+    }
+  ],
+  "_removedEntities": []
+}
